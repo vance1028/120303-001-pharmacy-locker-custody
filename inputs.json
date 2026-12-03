@@ -127,5 +127,58 @@
       "cell": "A-2",
       "seal": "S21"
     }
+  ],
+  "handoverWire": [
+    {
+      "id": "plan-A",
+      "at": 100,
+      "kind": "pause",
+      "controller": "ctl-A1",
+      "binding": "wire-1",
+      "load": "l13"
+    },
+    {
+      "id": "end-A",
+      "at": 107,
+      "kind": "terminal-end",
+      "controller": "ctl-A1",
+      "binding": "wire-1",
+      "load": "l12",
+      "operation": "m1"
+    },
+    {
+      "id": "setup-A",
+      "at": 111,
+      "kind": "provision",
+      "controller": "ctl-A2",
+      "binding": "wire-2",
+      "cell": "A-2"
+    },
+    {
+      "id": "clerk-t",
+      "at": 116,
+      "kind": "transfer",
+      "from": "A-2",
+      "to": "B-1",
+      "seal": "S13",
+      "provedBy": "chk70"
+    },
+    {
+      "id": "isolate-A",
+      "at": 120,
+      "kind": "isolation",
+      "controller": "ctl-A1",
+      "binding": "wire-1",
+      "cell": "A-2"
+    },
+    {
+      "id": "end-old",
+      "at": 124,
+      "kind": "terminal-end",
+      "controller": "ctl-A1",
+      "binding": "wire-1",
+      "load": "l13",
+      "operation": "m2"
+    }
   ]
 }

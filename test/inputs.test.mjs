@@ -17,6 +17,8 @@ test('现场来件包含用于联调的字段关系', () => {
   assert.ok(input.cabinetEvents.some(event => event.kind === 'closed' && !('seals' in event) && !('grams' in event)));
   assert.ok(input.cabinetEvents.some(event => input.cabinetEvents.filter(other => other.boot === event.boot && other.seq === event.seq).length > 1));
   assert.ok(input.clerkChecks.some(check => input.loads.some(load => load.id === check.load && load.seal === check.scan)));
+  assert.ok(input.handoverWire.find(row=>row.kind==='provision').at < input.handoverWire.find(row=>row.kind==='isolation').at);
+  assert.ok(input.handoverWire.some(row=>row.kind==='transfer' && row.to==='B-1' && row.seal==='S13'));
 });
 
 test('消息保持资料顺序并原样送达本机接收端', async t => {
