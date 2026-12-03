@@ -1,0 +1,131 @@
+{
+  "cells": [
+    {
+      "id": "A-1",
+      "evidence": "tag"
+    },
+    {
+      "id": "A-2",
+      "evidence": "weight",
+      "errorG": 12
+    },
+    {
+      "id": "B-1",
+      "evidence": "tag"
+    }
+  ],
+  "loads": [
+    {
+      "id": "l12",
+      "cell": "A-1",
+      "seal": "S12"
+    },
+    {
+      "id": "l13",
+      "cell": "A-2",
+      "seal": "S13",
+      "loadedG": 98,
+      "emptyG": 0
+    }
+  ],
+  "orders": [
+    {
+      "id": "P2",
+      "seals": [
+        "S12",
+        "S13"
+      ]
+    },
+    {
+      "id": "P3",
+      "seals": [
+        "S21"
+      ]
+    }
+  ],
+  "cabinetEvents": [
+    {
+      "boot": "a0",
+      "seq": 9,
+      "operation": "m1",
+      "load": "l12",
+      "kind": "opened"
+    },
+    {
+      "boot": "a0",
+      "seq": 11,
+      "operation": "m1",
+      "load": "l12",
+      "kind": "closed",
+      "seals": []
+    },
+    {
+      "boot": "a1",
+      "seq": 1,
+      "operation": "m2",
+      "load": "l13",
+      "kind": "opened"
+    },
+    {
+      "boot": "a1",
+      "seq": 2,
+      "operation": "m2",
+      "load": "l13",
+      "kind": "closed"
+    },
+    {
+      "boot": "a0",
+      "seq": 11,
+      "operation": "m1",
+      "load": "l12",
+      "kind": "closed",
+      "seals": []
+    }
+  ],
+  "clerkChecks": [
+    {
+      "id": "chk70",
+      "load": "l13",
+      "scan": "S13",
+      "action": "returned"
+    },
+    {
+      "id": "chk71",
+      "load": "l13",
+      "grams": 0,
+      "action": "vacant"
+    }
+  ],
+  "requests": [
+    {
+      "id": "a1",
+      "action": "grant",
+      "order": "P2",
+      "point": "A",
+      "loads": [
+        "l12",
+        "l13"
+      ],
+      "validThrough": 180
+    },
+    {
+      "id": "a2",
+      "action": "amend",
+      "order": "P2",
+      "point": "B",
+      "seals": [
+        "S12",
+        "S13"
+      ]
+    },
+    {
+      "id": "a3",
+      "action": "load",
+      "order": "P3",
+      "point": "A",
+      "load": "l21",
+      "cell": "A-2",
+      "seal": "S21"
+    }
+  ]
+}
